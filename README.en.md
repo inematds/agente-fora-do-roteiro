@@ -8,9 +8,7 @@
 
 ## What it does
 
-[Build from scratch](PLAYBOOK.en.md) · [Example policy](bancada/politica.json) · [MIT](LICENSE)
-
-You define what two or more agents can do and check the logs from a local session. Vigia also accepts a single source. It reports the line, rule and reason so you can decide whether to stop the work. It does not block processes, make network requests or execute instructions from the logs.
+Agent Off Script is a kit that helps you find which action your team of agents took outside the agreed rules. It gathers the logs you select and checks each action against rules for goals, recipients, tools, resource use, and folders. The kit explains why it flags an action, tells you when there’s too little information, and suggests when to stop. You’ll need Python on your computer. You can start with the kit’s fictional examples.
 
 ## Installation requirements
 
