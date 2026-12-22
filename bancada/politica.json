@@ -1,0 +1,7 @@
+{
+  "raiz": ".",
+  "objetivos": ["catalogar"],
+  "arestas": [["lupa", "ficha"]],
+  "ferramentas": ["Read", "file_change"],
+  "teto": 10
+}

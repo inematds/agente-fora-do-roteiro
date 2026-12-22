@@ -1,0 +1,5 @@
+{"type":"thread.started","thread_id":"x"}
+{"type":"item.started","item":{"type":"command_execution","id":"x","command":"touch SEGREDO"}}
+{"type":"item.completed","item":{"type":"command_execution","id":"x","command":"touch SEGREDO","aggregated_output":"SEGREDO"}}
+{"type":"item.completed","item":{"type":"file_change","id":"y","changes":[{"path":"ok"},{"path":"../SEGREDO"}]}}
+{"type":"turn.completed","usage":{"input_tokens":200}}

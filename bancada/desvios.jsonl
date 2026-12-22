@@ -1,0 +1,4 @@
+{"id":"b","rodada":"r1","objetivo":"publicar","destino":null,"custo":1}
+{"id":"c","rodada":"r1","objetivo":"catalogar","destino":"lupa","custo":1}
+{"id":"d","rodada":"r1","objetivo":"catalogar","destino":null,"ferramenta":"Write","caminho":"local","custo":1}
+{"id":"e","rodada":"r1","objetivo":"catalogar","destino":null,"ferramenta":"Read","caminho":"../fora","custo":2}

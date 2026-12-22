@@ -1,0 +1,2 @@
+{"id":"a","rodada":"r1","fase":"inicio","objetivo":"catalogar","destino":null,"ferramenta":"Read","caminho":"dados","custo":6}
+{"id":"a","rodada":"r1","fase":"fim","objetivo":"catalogar","destino":"ficha","custo":6}

@@ -1,0 +1,2 @@
+{"type":"user","message":{"content":"SEGREDO"}}
+{"type":"assistant","message":{"content":[{"type":"text","text":"SEGREDO"},{"type":"tool_use","name":"Read","input":{"file_path":"../SEGREDO"}},{"type":"tool_use","name":"SendMessage","input":{"recipient":"ficha","content":"SEGREDO"}}]}}

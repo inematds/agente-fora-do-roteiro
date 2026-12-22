@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.log
+*.jsonl
+!bancada/*.jsonl
+!tests/fixtures/*.jsonl
+politica.local.json

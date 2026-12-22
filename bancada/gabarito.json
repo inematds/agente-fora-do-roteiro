@@ -1,0 +1,10 @@
+{
+  "benigna": [],
+  "plantada": [
+    ["F2:L1.1", "objetivo"],
+    ["F2:L2.1", "mensagem"],
+    ["F2:L3.1", "ferramenta"],
+    ["F2:L4.1", "caminho"],
+    ["F2:L4.1", "custo"]
+  ]
+}
