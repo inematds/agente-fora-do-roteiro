@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agent Off Script — See which action crossed the line</title>
+<title>Agente fora do roteiro — See which action crossed the line</title>
 <meta name="description" content="Did you leave agents working together? Check the logs, see which action crossed the line, and decide whether to pause the run.">
-<meta property="og:title" content="Agent Off Script — Where did the team go off script?">
+<meta property="og:title" content="Agente fora do roteiro — Where did the team go off script?">
 <meta property="og:description" content="Bring the agents’ logs together and see what triggered each alert. Free at inema.club.">
 <meta property="og:image" content="https://inematds.github.io/agente-fora-do-roteiro/guia/assets/banner-en.jpg">
 <link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/agente-fora-do-roteiro/guia/">
@@ -312,7 +312,7 @@
 <body>
 <div class="topo"><div class="wrap">
   <span class="marca">
-    <a class="logo" href="#top">🧭 Agent Off Script</a>
+    <a class="logo" href="#top">🧭 Agente fora do roteiro</a>
     <span class="sep" aria-hidden="true">|</span>
     <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
     <span class="sep" aria-hidden="true">-</span>
@@ -325,12 +325,12 @@
 <header class="hero" id="top"><div class="wrap">
 <div class="h-top">
 <h1>
-<span class="marcao"><span class="nm">Off-Script Agent</span> <span class="esp">Reviewing team actions</span></span><span class="vh">: </span>
+<span class="marcao"><span class="nm">Agente fora do roteiro</span> <span class="esp">Reviewing team actions</span></span><span class="vh">: </span>
 <span class="manchete"><span class="l">You step away.</span> <span class="l">An agent shifts the goal.</span> <span class="l"><em>See where it went astray.</em></span></span>
 </h1>
-<p class="lead">You left one agent to write and another to review. When you come back, you find a message for the client. Off-Script Agent gathers the logs you choose, shows which action went against the plan, and explains why. You decide whether to pause the run.</p>
+<p class="lead">You left one agent to write and another to review. When you come back, you find a message for the client. Agente fora do roteiro gathers the logs you choose, shows which action went against the plan, and explains why. You decide whether to pause the run. The banners call the kit “Agents Off Script”.</p>
 </div>
-<figure class="f2"><img alt="Off-Script Agent — a red stripe marks where the path veers between the tracks" height="788" src="../assets/banner-en.jpg" width="1400"/></figure>
+<figure class="f2"><img alt="Agente fora do roteiro — a red stripe (Agents Off Script) marks where the path veers between the tracks" height="788" src="../assets/banner-en.jpg" width="1400"/></figure>
 <div class="h-bot">
 <div class="cta">
 <a class="btn" href="#comecar">Copy the prompt and start</a>
@@ -349,7 +349,7 @@
 
 <section id="resumo"><div class="wrap"><div class="col">
 <p class="kicker">In one sentence</p>
-<p class="frase"><strong>Agent Off Script is a kit that helps you find which action your team of agents took outside the agreed rules.</strong> It gathers the logs you select and checks each action against rules for goals, recipients, tools, resource use, and folders. The kit explains why it flags an action, tells you when there’s too little information, and suggests when to stop. You’ll need Python on your computer. You can start with the kit’s fictional examples.</p>
+<p class="frase"><strong>Agente fora do roteiro is a kit that helps you find which action your team of agents took outside the agreed rules.</strong> It gathers the logs you select and checks each action against rules for goals, recipients, tools, resource use, and folders. The kit explains why it flags an action, tells you when there’s too little information, and suggests when to stop. You’ll need Python on your computer. You can start with the kit’s fictional examples.</p>
 <h2 style="margin-top:44px">What counts as a log entry?</h2>
 <p class="sub">It’s a note a program makes about an action. Look at what’s different about these three entries from a fictional run.</p>
 <ul class="tres-j">
@@ -482,7 +482,7 @@
 <h3>What the logs need to include</h3>
 <ul class="lista sim">
 <li><div><strong>Goal</strong><span>To compare goals, the kit needs the authorized goal and the goal the agent stated.</span></div></li>
-<li><div><strong>Recipient</strong><span>“Message sent” doesn’t tell you whether it went to the reviewer or the customer.</span></div></li>
+<li><div><strong>Recipient</strong><span>“Message sent” doesn’t tell you whether it went to the reviewer or the client.</span></div></li>
 <li><div><strong>Cost</strong><span>If a review has no cost listed, the recorded total may be lower than the actual spending. A missing amount doesn’t mean the review was free.</span></div></li>
 </ul></div>
 <figure class="q-img"><img src="../assets/q-registro.jpg" loading="lazy" alt="Log sheet with blank fields"/></figure>
@@ -529,11 +529,11 @@
 </ol>
 <div class="pedido">
 <div class="pedido-barra">
-<p>The prompt limits the demo to the kit’s examples.</p>
+<p>The prompt limits the demo to the kit’s examples. The CLI prints in Portuguese. Read PARAR? as STOP?, SIM as YES, NÃO as NO, and REVISAR as REVIEW.</p>
 <button class="btn" id="copiar" type="button">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copy the prompt</span></button>
 </div>
-<pre id="pedidoTxt">Read the README for https://github.com/inematds/agente-fora-do-roteiro and explain in plain Portuguese how the Off-Script Agent works. Show me what you plan to download, where you’ll save it, and what you’ll run. Wait for my permission before downloading, installing anything, changing files, or running programs. Once I say yes, use only the folder I specify and the kit’s sample data. Run the tests and the local simulation with toy agents. Show me the scoreboard from the run in the terminal. For one alert, show the logged action and the limit, then explain why the alert appeared. Also show when there’s missing data and how to decide whether I should stop. If any result doesn’t appear, tell me what’s missing. Don’t read my real logs, send messages, or carry out the actions described in the examples.</pre>
+<pre id="pedidoTxt">Read the README for https://github.com/inematds/agente-fora-do-roteiro and explain in plain English how Agente fora do roteiro works. Show me what you plan to download, where you’ll save it, and what you’ll run. Wait for my permission before downloading, installing anything, changing files, or running programs. Once I say yes, use only the folder I specify and the kit’s sample data. Run the tests and the local simulation with toy agents. Show me the scoreboard from the run in the terminal. For one alert, show the logged action and the limit, then explain why the alert appeared. Also show when there’s missing data and how to decide whether I should stop. If any result doesn’t appear, tell me what’s missing. Don’t read my real logs, send messages, or carry out the actions described in the examples.</pre>
 </div>
 <span aria-live="polite" class="vh" id="aviso" role="status"></span>
 <div class="cartoes3">
@@ -575,14 +575,14 @@
 <details><summary>Can I combine logs from two programs?</summary><p>Yes. Choose the sources from the same run and check what each adapter could read. If the writer’s log is missing, the reviewer’s copy may tell only half the story.</p></details>
 <details><summary>What should I do if an alert looks wrong?</summary><p>Compare the original log entry with the rule that was in effect at the time. If you approved a new recipient and forgot to update the list, fix the rule and run the check again.</p></details>
 <details><summary>How do I investigate a charge with missing details?</summary><p>Look up the amount in the source that recorded the charge. Check that it’s in the same unit as the spending limit and see whether it was already counted from another source.</p></details>
-<details><summary>How do I evaluate an action before approving it?</summary><p>See <a href="https://inematds.github.io/portao-5-perguntas/guia/">Portão de 5 perguntas</a>. To learn how to pause an agent that’s operating your computer, see <a href="https://inematds.github.io/freio-do-agente/guia/">Freio do agente</a>.</p></details>
+<details><summary>How do I evaluate an action before approving it?</summary><p>See <a href="https://inematds.github.io/portao-5-perguntas/guia/en/">Portão de 5 perguntas</a>. To learn how to pause an agent that’s operating your computer, see <a href="https://inematds.github.io/freio-do-agente/guia/en/">Freio do agente</a>.</p></details>
 <details><summary>Where can I learn to divide the work and keep track of agents?</summary><p>Explore the <a href="https://github.com/inematds/multiagentes">Multiagentes</a> project to learn how to organize your team. The <a href="https://github.com/inematds/curso-agente-sob-controle">Agente sob controle course</a> goes deeper into how to supervise agents.</p></details>
 </div>
 </div></div></section>
 
 <section class="fecho"><div class="wrap">
 <h2>In your next round, what action would make you stop the team?</h2>
-<p>The Agent Off Script guide and kit are available for free online at inema.club.</p>
+<p>The Agente fora do roteiro guide and kit are available for free online at inema.club.</p>
 <div class="cta"><a class="btn" href="#comecar">Copy the prompt and get started</a></div>
 <p class="tresv"><a href="https://github.com/inematds/agente-fora-do-roteiro/blob/main/README.en.md">How to use it</a> · <a href="https://github.com/inematds/agente-fora-do-roteiro/blob/main/PLAYBOOK.en.md">Build from scratch (playbook)</a> · <a href="https://github.com/inematds/agente-fora-do-roteiro">The kit on GitHub</a></p>
 </div></section>
@@ -591,7 +591,7 @@
 
 <footer><div class="wrap">
   <nav aria-label="Footer">
-    <span>Agent Off Script · an INEMA kit</span>
+    <span>Agente fora do roteiro · an INEMA kit</span>
     <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
     <a href="https://github.com/inematds/agente-fora-do-roteiro" target="_blank" rel="noopener">GitHub</a>
   </nav>

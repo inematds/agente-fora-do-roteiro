@@ -8,7 +8,7 @@
 
 ## What it does
 
-Agent Off Script is a kit that helps you find which action your team of agents took outside the agreed rules. It gathers the logs you select and checks each action against rules for goals, recipients, tools, resource use, and folders. The kit explains why it flags an action, tells you when there’s too little information, and suggests when to stop. You’ll need Python on your computer. You can start with the kit’s fictional examples.
+Agente fora do roteiro is a kit that helps you find which action your team of agents took outside the agreed rules. It gathers the logs you select and checks each action against rules for goals, recipients, tools, resource use, and folders. The kit explains why it flags an action, tells you when there’s too little information, and suggests when to stop. You’ll need Python on your computer. You can start with the kit’s fictional examples.
 
 ## Installation requirements
 
@@ -87,6 +87,8 @@ python3 -m vigia conferir --politica bancada/politica.json \
 In structured arguments, the kit checks top-level `file_path`, `path`, `notebook_path`, `cwd` and `workdir` fields. A declared directory does not show what a shell command does. The kit does not interpret commands, patches, output or conversations. It does not infer missing objectives, costs or recipients. The summary flags gaps when an event lacks any of those details, when a tool lacks a path or when the adapter encounters a recognised type of opaque content. The adapters cover the variants shown in the fixtures. They do not validate ignored metadata in depth.
 
 ## How to read the result
+
+The CLI prints in Portuguese. Read PARAR? as STOP?, SIM as YES, NÃO as NO, and REVISAR as REVIEW.
 
 `F2:L4.1` identifies the second source, the fourth line and the first occurrence processed on that line. The report omits IDs, names taken from the log, arguments, paths and free text. It shows numerical totals when the limit is crossed.
 

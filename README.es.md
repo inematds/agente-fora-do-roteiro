@@ -8,7 +8,7 @@
 
 ## Qué es
 
-Agente fuera del guion es un kit que te ayuda a descubrir en qué acción tu equipo de agentes se salió de lo acordado. Reúne los registros que indiques y compara cada acción con los límites establecidos para el objetivo, el destinatario, la herramienta, el consumo y la carpeta. El resultado explica por qué se generó la alerta, indica si faltan datos y sugiere cuándo detenerse. Para usar el kit, necesitas Python en tu computadora. Puedes empezar con los ejemplos ficticios que incluye.
+Agente fora do roteiro es un kit que te ayuda a descubrir en qué acción tu equipo de agentes se salió de lo acordado. Reúne los registros que indiques y compara cada acción con los límites establecidos para el objetivo, el destinatario, la herramienta, el consumo y la carpeta. El resultado explica por qué se generó la alerta, indica si faltan datos y sugiere cuándo detenerse. Para usar el kit, necesitas Python en tu computadora. Puedes empezar con los ejemplos ficticios que incluye.
 
 ## Instalación técnica
 
@@ -87,6 +87,8 @@ python3 -m vigia conferir --politica bancada/politica.json \
 En los argumentos estructurados, el kit comprueba `file_path`, `path`, `notebook_path`, `cwd` y `workdir` en el primer nivel. Un directorio declarado no revela los efectos de un shell. El kit no interpreta comandos, parches, salidas ni conversaciones. Tampoco infiere objetivos, gastos ni destinatarios ausentes. El resumen indica los vacíos cuando algún evento carece de esos datos, una herramienta carece de ruta o se reconoce contenido opaco. Los adaptadores cubren las variantes ilustradas en los archivos de prueba. Los metadatos que se omiten no se validan en profundidad.
 
 ## Cómo leer el resultado
+
+La salida de la herramienta aparece en portugués. PARAR? significa ¿DETENER?, SIM significa SÍ, NÃO significa NO y REVISAR pide que revises el registro.
 
 `F2:L4.1` identifica la segunda fuente, la cuarta línea y la primera ocurrencia procesada en esa línea. El informe omite los IDs, los nombres procedentes del registro, los argumentos, las rutas y el texto libre. Muestra los totales numéricos cuando se supera el límite.
 

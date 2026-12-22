@@ -5,9 +5,9 @@ Vas a construir una CLI que lee registros locales, aplica una política externa 
 ```text
 política JSON ──────────────────────────────┐
                                             v
-JSONL ou stdin → formatos.py → eventos → motor.py → motivos e decisão
+JSONL o stdin → formatos.py → eventos → motor.py → motivos y decisión
                                             │
-bancada/gabarito.json → __main__.py ← pares de posição e regra
+bancada/gabarito.json → __main__.py ← pares de posición y regla
                               └→ TP, FP, FN
 ```
 
@@ -15,28 +15,28 @@ bancada/gabarito.json → __main__.py ← pares de posição e regra
 
 ```text
 vigia/
-  __init__.py             versão do pacote
-  formatos.py             validação e extração dos quatro formatos
-  motor.py                política, cinco regras e relatório
-  __main__.py             argumentos, simulação e comparação
+  __init__.py             versión del paquete
+  formatos.py             validación y extracción de los cuatro formatos
+  motor.py                política, cinco reglas e informe
+  __main__.py             argumentos, simulación y comparación
 bancada/
-  politica.json           limites do operador
-  lupa.jsonl              início e fim do primeiro agente
-  ficha.jsonl             segundo agente no teto
-  desvios.jsonl           alternativa com violações
-  gabarito.json           pares esperados por sessão
+  politica.json           límites del operador
+  lupa.jsonl              inicio y fin del primer agente
+  ficha.jsonl             segundo agente justo en el límite
+  desvios.jsonl           alternativa con infracciones
+  gabarito.json           pares esperados por sesión
 tests/
-  __init__.py             descoberta dos testes
-  test_vigia.py           unidades e processos da CLI
+  __init__.py             detección de las pruebas
+  test_vigia.py           unidades y procesos de la CLI
   fixtures/
-    claude.jsonl          blocos de ferramentas falsos
-    codex.jsonl           itens e alterações falsos
-    rollout.jsonl         chamada serializada falsa
-README.md                 operação e contrato dos dados
-PLAYBOOK.md               esta montagem
-FALHAS.md                 correções observadas
+    claude.jsonl          bloques ficticios de herramientas
+    codex.jsonl           elementos y cambios ficticios
+    rollout.jsonl         llamada serializada ficticia
+README.md                 operación y contrato de datos
+PLAYBOOK.md               este procedimiento
+FALHAS.md                 correcciones observadas
 LICENSE                   MIT
-.gitignore                exclusões locais
+.gitignore                exclusiones locales
 ```
 
 ## 1. 🧠 Prepara el directorio
