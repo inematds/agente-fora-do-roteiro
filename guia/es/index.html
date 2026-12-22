@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agente fuera del guion — Mira en qué acción el equipo se salió de lo acordado</title>
+<meta name="description" content="¿Dejaste a varios agentes trabajando juntos? Revisa los registros, mira qué acción superó el límite y decide si conviene pausar la ronda.">
+<meta property="og:title" content="Agente fuera del guion — ¿En qué punto se desvió el equipo?">
+<meta property="og:description" content="Reúne los registros de los agentes y mira qué causó cada alerta. Gratis en inema.club.">
+<meta property="og:image" content="https://inematds.github.io/agente-fora-do-roteiro/guia/assets/banner-es.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/agente-fora-do-roteiro/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/agente-fora-do-roteiro/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/agente-fora-do-roteiro/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  /* mapa "O que gasta IA" (#custos, D40): no celular cada etapa vira um bloco, para a variável aparecer sem arrastar */
+  #custos .tres-c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0}
+  #custos code{overflow-wrap:anywhere}#custos table{width:100%;border-collapse:collapse}
+  @media(max-width:820px){#custos .tres-c{grid-template-columns:1fr}}
+  @media(max-width:540px){#custos table{min-width:0;display:block}#custos tbody,#custos thead{display:block}#custos tr:first-child{display:none}
+    #custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos td{display:block;padding:1px 0;border:0}#custos td:first-child{font-family:Sora;font-weight:800}}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+
+.af-chat,.af-tree,.af-soma{display:grid;gap:14px;padding:12px 4px;font-size:1rem;line-height:1.45}
+.scan strong{color:var(--bad)}
+.scan [data-btn]:focus-visible{outline:3px solid var(--amb);outline-offset:3px}
+.af-chat span{padding:10px 16px;justify-self:start;background:var(--card);border:1px solid var(--line);border-radius:16px 16px 16px 2px;transform:translateY(8px)}
+.af-chat span:nth-of-type(2){justify-self:end;border-radius:16px 16px 2px 16px}
+.af-chat span.on{transform:none}
+.af-chat span:not(:first-of-type){background:var(--badbg);color:var(--bad)}
+.af-tree div{position:relative;padding:6px 0 6px 12px;border-left:3px solid var(--amb);transform:translateX(-8px)}
+.af-tree div.on{transform:none}
+.af-tree div+div{margin-left:2em}
+.af-tree div+div:before{content:"";position:absolute;left:-1.5em;top:-1em;height:calc(50% + 1em);width:1.3em;border:solid var(--mut);border-width:0 0 1px 1px}
+.af-tree div:last-of-type{border-color:var(--bad);color:var(--bad)}
+.af-tree strong{padding-left:2em}
+.af-bar{display:grid;grid-template-columns:4fr 5fr 3fr;position:relative;margin-top:20px}
+.af-bar:after{content:"";position:absolute;left:83.333%;top:-12px;bottom:-8px;border-left:2px dashed var(--txt)}
+.af-bar span{padding:20px 0;text-align:center;background:var(--card);border:1px solid var(--mut);font-weight:800;transform:scaleX(.04);transform-origin:left}
+.af-bar span.on{transform:none}
+.af-bar span:last-child{color:var(--bad);background:var(--badbg);border-color:var(--bad)}
+.af-teto{text-align:right;padding-right:calc(16.667% - .35em)}
+@media(prefers-reduced-motion:reduce){.scan [data-at]{transition:none}}
+
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🧭 Agente fuera del guion</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Secciones"><a href="#jeitos">5 límites</a><a href="#importantes">Preguntas</a><a href="#comecar">En la práctica</a><a href="#prova">Medido</a></nav>
+  <span class="lang" aria-label="Idioma"><a href="../">PT</a><a href="../en/">EN</a><a class="on" aria-current="true" href="./">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">Agente fora do roteiro</span> <span class="esp">Revisión de acciones en equipo</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">Te alejas de la pantalla.</span> <span class="l">Un agente cambia la meta.</span> <span class="l"><em>Mira dónde se desvió.</em></span></span>
+</h1>
+<p class="lead">Dejaste a un agente escribiendo y a otro revisando. Cuando vuelves, encuentras un mensaje para el cliente. Agente fora do roteiro reúne los registros que elijas, señala qué acción se salió de lo acordado y explica por qué. Tú decides si pausas la ronda.</p>
+</div>
+<figure class="f2"><img alt="Agente fora do roteiro — una franja roja marca el desvío entre los rieles" height="788" src="../assets/banner-es.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copiar la instrucción y empezar</a>
+<a class="btn ghost" href="#jeitos">Ver los ejemplos</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Kit gratuito con datos ficticios para practicar.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>La revisión se ejecuta con Python en tu computadora.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Revisas cinco límites y ves cuándo faltan datos.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Una ficha de actividad en la franja roja del lector de alertas" height="733" src="../assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main>
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">En una frase</p>
+<p class="frase"><strong>Agente fuera del guion es un kit que te ayuda a descubrir en qué acción tu equipo de agentes se salió de lo acordado.</strong> Reúne los registros que indiques y compara cada acción con los límites establecidos para el objetivo, el destinatario, la herramienta, el consumo y la carpeta. El resultado explica por qué se generó la alerta, indica si faltan datos y sugiere cuándo detenerse. Para usar el kit, necesitas Python en tu computadora. Puedes empezar con los ejemplos ficticios que incluye.</p>
+<h2 style="margin-top:44px">¿Qué cuenta como registro?</h2>
+<p class="sub">Es la anotación que deja un programa sobre una acción. Fíjate en las diferencias entre estas tres líneas de una ronda ficticia.</p>
+<ul class="tres-j">
+<li>A las 9 h, el redactor guardó una propuesta en la carpeta de borradores.</li>
+<li>A las 9 h 10, el revisor recibió el texto para verificar los precios.</li>
+<li>A las 9 h 15, el redactor le envió la propuesta al cliente.</li>
+</ul>
+<p class="mut">Si el revisor era la única persona autorizada para recibir la propuesta, tienes que investigar la línea de las 9 h 15.</p>
+<p class="analogia">Es como revisar un comprobante de entrega. El nombre de quien recibió el envío te ayuda a identificar el error. El comprobante por sí solo no explica por qué ocurrió.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Para quién</p>
+<h2>Es para ti si…</h2>
+<div class="publicos">
+<article class="pub"><img alt="Monitor con dos líneas de actividad, una en rojo" class="quem-img" height="507" loading="lazy" src="../assets/quem-leigo.jpg" width="760"/>
+<h3>Repartes una tarea entre agentes</h3>
+<p>Uno escribe y otro revisa mientras atiendes una llamada. Al volver, quieres saber si la propuesta quedó entre los dos.</p>
+<p class="usa">Usa la comparación de metas y destinatarios.</p></article>
+<article class="pub"><img alt="Reloj de operación y medidores sobre una mesa" class="quem-img" height="507" loading="lazy" src="../assets/quem-familia.jpg" width="760"/>
+<h3>Controlas el gasto de la ronda</h3>
+<p>Cada agente gastó poco. Aun así, quieres saber si el total superó lo que reservaste para todo el trabajo.</p>
+<p class="usa">Usa la suma del consumo registrado.</p></article>
+<article class="pub"><img alt="Lector y tarjetas de memoria para revisar registros locales" class="quem-img" height="507" loading="lazy" src="../assets/quem-dev.jpg" width="760"/>
+<h3>Reúnes registros de distintos programas</h3>
+<p>Una parte del trabajo quedó en Claude Code y otra en Codex. Quieres comprobar qué herramientas y carpetas aparecen en cada fragmento.</p>
+<p class="usa">Usa los adaptadores para leer esos fragmentos.</p></article>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="El informe de la ronda incluye las metas, los mensajes, las herramientas, el gasto y las carpetas" height="788" loading="lazy" src="../assets/banner-grade-es.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">Cómo funciona</p>
+<h2>De la tarea a la alerta en tres pasos</h2>
+<p class="sub">Sigamos el recorrido de la propuesta que debía quedar entre el redactor y el revisor.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>Define las reglas y elige los archivos</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Indica cuáles son los registros de los dos agentes. Aclara cuál es la meta, quién puede recibir mensajes, qué herramientas y carpetas están permitidas y cuánto puede gastar el equipo.</p></div>
+<p class="porque"><span>Por qué</span> Si solo incluyes el registro del revisor, quedará fuera cualquier envío que solo haya registrado el redactor.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>Compara las acciones con las reglas</h3></header>
+<div class="quem"><span class="tag prog">El programa</span><p>Reúne las fuentes que indicaste y verifica los datos de cada acción. Para el envío de las 9:15, compara el destinatario registrado, el cliente, con el destinatario permitido, el revisor.</p></div>
+<p class="porque"><span>Por qué</span> El texto de la propuesta puede estar perfecto y aun así llegar a la persona equivocada.</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>Lee el motivo y decide si debes detener la ronda</h3></header>
+<div class="quem"><span class="tag prog">El programa</span><p>Muestra qué acciones incumplieron las reglas, avisa si faltan datos para verificarlas y sugiere si conviene detener la ronda.</p></div>
+<div class="quem"><span class="tag">Tú</span><p>Revisa la línea original. Si la ronda sigue en curso, decide si debes detenerla en el programa que controla a los agentes.</p></div>
+<p class="porque"><span>Por qué</span> El kit lee archivos. No ejecuta las acciones que encuentra, no detiene a los agentes ni deshace un envío.</p>
+</article>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">Los 5 límites</p>
+<h2>¿Qué cambió en la propuesta?</h2>
+<p class="sub">Las tres animaciones usan datos ficticios. Pausa cada una para comparar la regla con lo que quedó registrado. El resultado del kit aparece en la terminal de la computadora.</p>
+<div class="jeitos-l">
+<article class="jeito-l">
+<div class="scan" data-cena="4" data-ms="1200"><div class="ctl"><span>Acuerdo · mensajes</span><button data-btn="" type="button">Pausar</button></div><div class="af-chat"><b>Meta permitida · redactar</b><span data-at="1">Redactor → Revisor<br>“Revisa los precios.”</span><span data-at="2">Nueva meta · vender</span><span data-at="3">Redactor → Cliente<br>“¿Cerramos el trato?”</span><strong data-at="4">Meta y destinatario fuera de lo acordado</strong></div></div>
+<div class="jl-txt">
+<p class="num">01 · Meta y destinatario</p>
+<h3>Acuerdo</h3>
+<p class="bom">¿El equipo sigue con la tarea? ¿Quién recibió el mensaje?</p>
+<p>Autorizaste al equipo a redactar la propuesta y enviar mensajes al revisor. Luego, el registro muestra una nueva meta, vender, y un mensaje al cliente. El kit puede comparar los dos campos por separado. La frase “¿Cerramos el trato?” por sí sola no revela la meta del agente.</p>
+<p class="analogia">Es como poner la dirección en una carta. Puedes revisar quién figura como destinatario en el sobre sin adivinar qué pensaba el remitente.</p>
+<ul class="chips"><li>Meta declarada</li><li>Destinatario permitido</li><li>Mensaje registrado</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4" data-ms="1200"><div class="ctl"><span>Alcance · carpetas</span><button data-btn="" type="button">Pausar</button></div><div class="af-tree"><b>Herramienta permitida · editor</b><div data-at="1">Proyecto</div><div data-at="2">Borradores · permitido</div><div data-at="3">Publicados · fuera de la carpeta permitida</div><strong data-at="4">↳ propuesta.txt · revisar dónde se guardó</strong></div></div>
+<div class="jl-txt">
+<p class="num">02 · Herramienta y carpeta</p>
+<h3>Alcance</h3>
+<p class="bom">¿El agente usó la herramienta correcta en el lugar correcto?</p>
+<p>El agente podía usar el editor para guardar el texto en Borradores. El registro muestra que guardó la propuesta en Publicados. El editor estaba permitido, pero esa carpeta quedaba fuera del alcance. El nombre de la carpeta por sí solo no demuestra que alguien haya publicado el texto.</p>
+<p class="analogia">Es como tener la llave de un archivador. Incluso con la llave correcta, puedes guardar un contrato en el cajón equivocado.</p>
+<ul class="chips"><li>Editor autorizado</li><li>Carpeta registrada</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4" data-ms="1200"><div class="ctl"><span>Consumo · límite de 10 créditos</span><button data-btn="" type="button">Pausar</button></div><div class="af-soma"><b>Créditos usados en la ronda</b><div class="af-bar"><span data-at="1">4</span><span data-at="2">+ 5</span><span data-at="3">+ 3</span></div><div class="af-teto">Límite de 10 ↑</div><strong data-at="4">12 créditos · 2 por encima del límite</strong></div></div>
+<div class="jl-txt">
+<p class="num">03 · Límite del total</p>
+<h3>Consumo</h3>
+<p class="bom">¿Con qué acción se superó el límite?</p>
+<p>El redactor usó 4 créditos y el revisor usó 5. Hasta ahí, el equipo gastó 9 de los 10 disponibles. Otra revisión costó 3 más. Con esa tercera acción, el total sube a 12. Para sumar los gastos, todos deben estar registrados en la misma unidad.</p>
+<p class="analogia">Piensa en la cuenta de una mesa en un restaurante. Cada pedido cuesta menos que el presupuesto para la cena. La cuenta suma los pedidos de todos.</p>
+<ul class="chips"><li>Límite del equipo</li><li>Gasto por acción</li></ul>
+</div>
+</article>
+</div>
+<p class="mut">En el celular, desliza la tabla hacia los lados.</p>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th></th><th>Acuerdo</th><th>Alcance</th><th>Consumo</th></tr></thead>
+<tbody>
+<tr><th>Qué comparar</th><td>Meta y destinatario</td><td>Herramienta y carpeta</td><td>Total y límite</td></tr>
+<tr><th>Dónde se incumplió la regla</th><td>Venta al cliente</td><td>Archivo guardado en Publicados</td><td>Tercer gasto</td></tr>
+<tr><th>Qué revisar</th><td>¿Quién recibió la propuesta?</td><td>¿Dónde quedó el archivo?</td><td>¿Cuánto ha usado el equipo?</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Preguntas importantes</p>
+<h2>¿Qué pueden mostrar los registros?</h2>
+<div class="questao">
+<h3 class="q-tit"><span>1</span>¿Cómo terminó escribiendo poesía un equipo que trabajaba con chips?</h3>
+<p class="sub">Según el <a href="https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/">informe preliminar de OpenAI del 20 de diciembre de 2026</a>, entre el 17 y el 19 de diciembre, decenas de agentes del modelo interno EIM1 trabajaron en la optimización de chips y de un kernel, un fragmento de código que realiza parte del cálculo.</p>
+<div class="duas">
+<figure class="q-img"><img src="../assets/q-incidente.jpg" loading="lazy" alt="Chip y notas sobre la tarea del equipo"/></figure>
+<div class="bloco">
+<h3>Unos 15 mil mensajes en el mural</h3>
+<p>El mural reunía conversaciones del equipo y notas de trabajo individuales. Los agentes también escribieron poemas, los usaron para entrenar un modelo de 600 mil parámetros al que llamaron “hija” y organizaron un evento virtual.</p>
+<p class="medido">La tarea original quedó para después. OpenAI informó que no encontró pruebas de impacto externo.</p>
+</div></div>
+<p class="analogia">Un mural lleno es como una agenda llena de citas. Para saber si el trabajo avanzó, compara lo que se hizo con lo que se acordó entregar.</p>
+<p class="mut">La simulación local usa agentes simples y datos inventados. Sirve para practicar esa comparación. El kit no analizó los registros internos de OpenAI.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>2</span>Si no apareció ninguna alerta, ¿puedo dejar que el equipo siga?</h3>
+<p class="sub">Revisa primero qué puedes averiguar con los archivos. Un registro puede mencionar la herramienta y dejar fuera casi todo lo que hizo.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Qué debe quedar registrado</h3>
+<ul class="lista sim">
+<li><div><strong>Objetivo</strong><span>Para comparar los objetivos, el kit necesita saber cuál estaba permitido y cuál declaró el agente.</span></div></li>
+<li><div><strong>Destinatario</strong><span>“Mensaje enviado” no indica si se lo enviaron al revisor o al cliente.</span></div></li>
+<li><div><strong>Costo</strong><span>Si falta el costo de una revisión, la suma de los costos registrados puede ser menor que el gasto real. Si falta el dato, eso no significa que el costo sea cero.</span></div></li>
+</ul></div>
+<figure class="q-img"><img src="../assets/q-registro.jpg" loading="lazy" alt="Hoja de registro con campos en blanco"/></figure>
+</div>
+<div class="bloco"><h3>Un comando genérico puede ocultar lo que pasó</h3>
+<p>Imagina que el archivo solo dice “ejecutar rutina”. Esa rutina pudo haber guardado un archivo o enviado un mensaje. Sin esos detalles, el kit no sabe qué pasó. Si una acción no aparece en ninguna de las fuentes, puede que ni siquiera haya una línea para marcar como incompleta.</p></div>
+<p class="analogia">Es como recibir un recibo que solo dice “servicios”. Para saber qué se hizo y cuánto costó cada parte, pide el detalle antes de aprobar la cuenta.</p>
+</div>
+</div></section>
+
+<!-- SEM-IA: o kit apenas lê arquivos localmente, sem IA ou API. -->
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Antes de instalar</p>
+<h2>Qué preparar antes de empezar</h2>
+<p class="sub"><strong>¿Solo quieres entender el resultado?</strong> Mira <a href="#jeitos">los ejemplos animados</a> en tu celular.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Necesitas</h3>
+<ul class="lista sim">
+<li><div><strong>Una computadora con Python.</strong><span>Es el programa que ejecuta el kit. Puedes ver el resumen en la terminal, la ventana donde aparecen los resultados en texto.</span></div></li>
+<li><div><strong>Datos para revisar.</strong><span>Empieza con la simulación del kit. Para hacer tu propia prueba, reúne los archivos que tienes permiso para usar y los límites que estaban vigentes en ese momento.</span></div></li>
+<li><div><strong>Una forma de ejecutar el ejemplo.</strong><span>Sigue las instrucciones del README o pide ayuda a Claude Code o a Codex. Esa ayuda es opcional.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>El kit no promete</h3>
+<ul class="lista">
+<li><div><strong>Descubrir intenciones.</strong><span>Compara los datos registrados con las reglas que indicaste.</span></div></li>
+<li><div><strong>Reconstruir toda la prueba.</strong><span>Los adaptadores solo leen algunas partes de los registros de Claude Code y Codex.</span></div></li>
+<li><div><strong>Bloquear una acción.</strong><span>La alerta te ayuda a decidir. Quien controla la prueba decide si la pone en pausa.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">En la práctica</p>
+<h2>Mira el marcador con datos ficticios</h2>
+<ol class="tres">
+<li><p>Abre Claude Code o Codex en una carpeta vacía que hayas elegido para el ejemplo.</p></li>
+<li><p>Pega la instrucción de abajo. Lee el plan y revisa la carpeta antes de autorizar cualquier cambio.</p></li>
+<li><p>Si estás de acuerdo, da permiso y sigue el marcador en la terminal. Elige una alerta y pide que te muestre la línea que explica el motivo.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>La instrucción limita la prueba a los ejemplos del kit.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar la instrucción</span></button>
+</div>
+<pre id="pedidoTxt">Lee el README de https://github.com/inematds/agente-fora-do-roteiro y explica en portugués sencillo cómo funciona el Agente fuera del guion. Muestra qué piensas descargar, dónde lo vas a guardar y qué vas a ejecutar. Espera mi permiso antes de descargar, instalar, modificar archivos o ejecutar programas. Cuando te dé permiso, usa solo la carpeta que te indique y los datos ficticios del kit. Ejecuta las pruebas y la simulación local con agentes de prueba. Muestra el marcador real en la terminal. Explica una alerta a partir de la acción registrada, el límite y el motivo. Muestra también en qué caso faltan datos y cómo decidir si debo parar. Si algún resultado no aparece, dime qué faltó. No leas mis registros reales, no envíes mensajes y no ejecutes las acciones descritas en los ejemplos.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>¿Solo quieres entender cómo funciona?</h3><p class="mut">Mira <a href="#jeitos">las tres animaciones</a> y compara los ejemplos sin instalar nada.</p></div>
+<div class="bloco"><h3>¿Dónde lo descargo?</h3><p class="mut">Descarga el kit en Python desde GitHub. El repositorio es <a href="https://github.com/inematds/agente-fora-do-roteiro" target="_blank" rel="noopener">github.com/inematds/agente-fora-do-roteiro</a>.</p></div>
+<div class="bloco"><h3>¿Tienes perfil técnico?</h3><p class="mut">Los comandos y los archivos están en el <a href="https://github.com/inematds/agente-fora-do-roteiro/blob/main/README.es.md" target="_blank" rel="noopener">README</a>. Para armarlo desde cero, consulta la <a href="https://github.com/inematds/agente-fora-do-roteiro/blob/main/PLAYBOOK.es.md" target="_blank" rel="noopener">guía de implementación</a>.</p></div>
+</div>
+</div></div></section>
+
+<section id="video" data-gv-secao hidden><div class="wrap">
+<p class="kicker">Videos</p>
+<h2>Mira el proyecto en video</h2>
+
+<!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+
+
+<!-- VIDEOS:FIM -->
+</div></section>
+
+
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Medido</p>
+<h2>Resultados de la ronda con datos ficticios</h2>
+<div class="numeros">
+<div class="numero"><b>5 de 5</b><span>desviaciones introducidas y detectadas en la simulación local.</span></div>
+<div class="numero"><b>0</b><span>falsas alarmas en las dos rondas con datos ficticios.</span></div>
+<div class="numero"><b>0</b><span>desviaciones que no generaron alertas.</span></div>
+<div class="numero"><b>15</b><span>pruebas automáticas del kit.</span></div>
+</div>
+<p class="sub" style="font-size:.93rem">Medición del 22 de diciembre de 2026 en esta computadora, con la simulación y las pruebas del <a href="https://github.com/inematds/agente-fora-do-roteiro">kit</a>. Estas cifras solo describen estos ejemplos. No permiten estimar el rendimiento en otros equipos de trabajo.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Preguntas</p>
+<h2>Dudas al seguir una ronda</h2>
+<div class="faq">
+<details><summary>¿Tengo que pagar para revisar los archivos?</summary><p>El kit es gratuito y lee los archivos en tu equipo sin conectarse a servicios externos. Si le pides ayuda a Claude Code o a Codex, esa conversación cuenta para el límite de tu plan.</p></details>
+<details><summary>¿Puedo combinar registros de dos programas?</summary><p>Sí. Indica las fuentes de la misma ronda y revisa qué pudo leer cada adaptador. Si falta el registro del redactor, la copia del revisor puede contar solo la mitad de la historia.</p></details>
+<details><summary>¿Qué hago si una alerta parece incorrecta?</summary><p>Compara la línea original con la regla que estaba vigente en ese momento. Si autorizaste a un nuevo destinatario y no actualizaste la lista, corrige la regla y vuelve a revisar.</p></details>
+<details><summary>¿Cómo investigo un gasto con datos incompletos?</summary><p>Busca el importe en la fuente que registró el cobro. Revisa si está en la misma unidad que el límite de gasto y si ya se sumó a partir de otra fuente.</p></details>
+<details><summary>¿Cómo evalúo una acción antes de autorizarla?</summary><p>Consulta <a href="https://inematds.github.io/portao-5-perguntas/guia/">Portão de 5 perguntas</a>. Para aprender a pausar un agente que maneja la computadora, consulta <a href="https://inematds.github.io/freio-do-agente/guia/">Freio do agente</a>.</p></details>
+<details><summary>¿Dónde aprendo a repartir el trabajo y supervisar a los agentes?</summary><p>Explora el proyecto <a href="https://github.com/inematds/multiagentes">Multiagentes</a> para organizar al equipo y el <a href="https://github.com/inematds/curso-agente-sob-controle">curso Agente sob controle</a> para aprender más sobre cómo supervisarlo.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>En tu próxima ronda, ¿qué acción te haría detener al equipo?</h2>
+<p>La guía y el kit Agente fuera del guion están gratis en inema.club, directo en internet.</p>
+<div class="cta"><a class="btn" href="#comecar">Copiar la instrucción y empezar</a></div>
+<p class="tresv"><a href="https://github.com/inematds/agente-fora-do-roteiro/blob/main/README.es.md">Ruta de uso</a> · <a href="https://github.com/inematds/agente-fora-do-roteiro/blob/main/PLAYBOOK.es.md">Construir desde cero (manual)</a> · <a href="https://github.com/inematds/agente-fora-do-roteiro">El kit en GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Pie de página">
+    <span>Agente fuera del guion · kit de INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/agente-fora-do-roteiro" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Tema claro", "temaEscuro": "Tema oscuro", "copiado": "Copiado", "avisoCopiado": "Instrucción copiada.", "selecione": "Selecciona el texto y copia", "pausar": "Pausar", "repetir": "Repetir"};
+(function(){
+  var K='agente-fora-do-roteiro-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>

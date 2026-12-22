@@ -8,9 +8,7 @@
 
 ## O que é
 
-[Construir do zero](PLAYBOOK.md) · [Política de exemplo](bancada/politica.json) · [MIT](LICENSE)
-
-Você define o que dois ou mais agentes podem fazer e confere os registros de uma sessão local. O Vigia também aceita uma única fonte. Ele aponta a linha, a regra e o motivo para você decidir se interrompe o trabalho. Não bloqueia processos, não chama a rede e não executa instruções dos registros.
+Agente fora do roteiro é um kit para você descobrir em qual ação sua equipe de agentes saiu do combinado. Ele reúne os registros que você indicar e compara cada ação com os limites de meta, destinatário, ferramenta, consumo e pasta. O resultado explica o motivo do alerta, aponta dados insuficientes e sugere quando parar. Para usar, você precisa de Python no computador e pode começar com os exemplos fictícios do kit.
 
 ## Instalação técnica
 
