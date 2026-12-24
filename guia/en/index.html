@@ -495,6 +495,25 @@
 
 <!-- SEM-IA: o kit apenas lê arquivos localmente, sem IA ou API. -->
 
+<section id="custos"><style>#custos .cu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}#custos .cu-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}#custos .cu-c h3{margin:0 0 8px;font-size:1.05rem}#custos .cu-c p{margin:0;color:var(--mut)}#custos .cu-t{margin-top:24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}#custos table{width:100%;min-width:0;border-collapse:collapse;margin:0}#custos th,#custos td{text-align:left;vertical-align:top;padding:12px 14px;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#custos tr:last-child td{border-bottom:0}#custos td:nth-child(n+3){color:var(--mut)}#custos .cu-n{margin-top:16px;color:var(--mut)}@media(max-width:640px){#custos tr:first-child{display:none}#custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos tr:last-child{border-bottom:0}#custos td{display:block;padding:2px 0;border:0}#custos td:first-child{font-weight:700}#custos td:nth-child(n+3)::before{content:attr(data-l) ': ';font-weight:600}}#custos code{display:inline-block;max-width:100%;overflow-wrap:anywhere}</style><div class="wrap">
+<p class="kicker">How much it costs</p>
+<h2>What’s free and what uses AI</h2>
+<p class="sub">The guide and the kit are free. All you need is a computer with Python, and checking the logs has no usage fees. Asking Claude Code or Codex for help is optional and uses your plan's limit. To find out how much a subscription costs, check the price on the official website.</p>
+<div class="cu-g">
+<div class="cu-c"><h3>🧠 AI</h3><p>Optional. Claude Code or Codex can set up and run the example and show you the line behind an alert. That conversation uses your plan's limit.</p></div>
+<div class="cu-c"><h3>⚙️ Software, no AI</h3><p>The Python kit reads the logs, checks each action against your limits, adds up the recorded resource use, and shows the scorecard in the terminal. It doesn't use any AI.</p></div>
+</div>
+<div class="cu-t"><table>
+<tr><th>Step</th><th>Who does it</th><th>What it uses</th><th>Where to change the model</th></tr>
+<tr><td data-l="Step">Paste the request from the guide so the AI can set up and run the example (optional)</td><td data-l="Who does it">🧠 Claude Code or Codex</td><td data-l="What it uses">your plan's limit</td><td data-l="Where to change the model">the model in your open session</td></tr>
+<tr><td data-l="Step">Run the simulation with the fictional logs</td><td data-l="Who does it">⚙️ Python</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model">no model used</td></tr>
+<tr><td data-l="Step">Set goals, contacts, tools, resource use cap, and folder</td><td data-l="Who does it">🙋 you</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model">no model used</td></tr>
+<tr><td data-l="Step">Check the logs from your run</td><td data-l="Who does it">⚙️ Python</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model">no model used</td></tr>
+<tr><td data-l="Step">Read the alerts and decide whether to pause the run</td><td data-l="Who does it">🙋 you</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model">no model used</td></tr>
+</table></div>
+<p class="cu-n">The resource use cap is set in the <code>teto</code> field of <code>bancada/politica.json</code> and counts points that you define, not money. What the agents you're tracking spend is separate from the kit.</p>
+</div></section>
+
 <section id="precisa"><div class="wrap">
 <p class="kicker">Before you install</p>
 <h2>What to have ready</h2>

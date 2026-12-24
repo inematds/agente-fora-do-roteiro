@@ -10,6 +10,13 @@
 
 Agente fora do roteiro é um kit para você descobrir em qual ação sua equipe de agentes saiu do combinado. Ele reúne os registros que você indicar e compara cada ação com os limites de meta, destinatário, ferramenta, consumo e pasta. O resultado explica o motivo do alerta, aponta dados insuficientes e sugere quando parar. Para usar, você precisa de Python no computador e pode começar com os exemplos fictícios do kit.
 
+## Quanto custa
+
+O guia e o kit são gratuitos. Você só precisa de um computador com Python, e a conferência dos registros não tem cobrança por uso. Pedir ajuda ao Claude Code ou ao Codex é opcional e gasta o limite do seu plano. Para saber quanto custa a assinatura, confira o preço no site oficial.
+
+- **🧠 IA:** Opcional. O Claude Code ou o Codex pode preparar e rodar o exemplo e mostrar a linha de um alerta. Essa conversa gasta o limite do seu plano.
+- **⚙️ Programa, sem IA:** O kit em Python lê os registros, compara cada ação com os seus limites, soma o consumo anotado e mostra o placar no terminal. Não gasta IA.
+
 ## O que vem no kit
 
 Este kit serve para você descobrir em qual ação registrada sua equipe de agentes saiu do combinado, com o motivo para decidir se deve pausar a rodada. Para isso, você recebe:

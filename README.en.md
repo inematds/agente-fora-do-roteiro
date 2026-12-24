@@ -10,6 +10,13 @@
 
 Agente fora do roteiro is a kit that helps you find which action your team of agents took outside the agreed rules. It gathers the logs you select and checks each action against rules for goals, recipients, tools, resource use, and folders. The kit explains why it flags an action, tells you when there’s too little information, and suggests when to stop. You’ll need Python on your computer. You can start with the kit’s fictional examples.
 
+## How much it costs
+
+The guide and the kit are free. All you need is a computer with Python, and checking the logs has no usage fees. Asking Claude Code or Codex for help is optional and uses your plan's limit. To find out how much a subscription costs, check the price on the official website.
+
+- **🧠 AI:** Optional. Claude Code or Codex can set up and run the example and show you the line behind an alert. That conversation uses your plan's limit.
+- **⚙️ Software, no AI:** The Python kit reads the logs, checks each action against your limits, adds up the recorded resource use, and shows the scorecard in the terminal. It doesn't use any AI.
+
 ## What’s in the kit
 
 This kit helps you find which logged action your team of agents took outside the agreed rules and understand why it was flagged, so you can decide whether to pause the run. Here’s what you get:

@@ -10,6 +10,13 @@
 
 Agente fora do roteiro es un kit que te ayuda a descubrir en qué acción tu equipo de agentes se salió de lo acordado. Reúne los registros que indiques y compara cada acción con los límites establecidos para el objetivo, el destinatario, la herramienta, el consumo y la carpeta. El resultado explica por qué se generó la alerta, indica si faltan datos y sugiere cuándo detenerse. Para usar el kit, necesitas Python en tu computadora. Puedes empezar con los ejemplos ficticios que incluye.
 
+## Cuánto cuesta
+
+La guía y el kit son gratuitos. Solo necesitas una computadora con Python, y la revisión de los registros no tiene cobro por uso. Pedir ayuda a Claude Code o a Codex es opcional y consume el límite de tu plan. Para saber cuánto cuesta la suscripción, consulta el precio en el sitio oficial.
+
+- **🧠 IA:** Opcional. Claude Code o Codex puede preparar y ejecutar el ejemplo y mostrarte la línea de una alerta. Esa conversación consume el límite de tu plan.
+- **⚙️ Programa, sin IA:** El kit en Python lee los registros, compara cada acción con tus límites, suma el consumo anotado y muestra el resumen en la terminal. No consume IA.
+
 ## Qué incluye el kit
 
 Este kit te ayuda a descubrir en qué acción registrada tu equipo de agentes se salió de lo acordado y te explica por qué se generó la alerta para que decidas si debes detener la ronda. Para eso, recibes lo siguiente:
