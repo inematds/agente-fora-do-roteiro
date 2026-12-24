@@ -10,6 +10,25 @@
 
 Agente fora do roteiro es un kit que te ayuda a descubrir en qué acción tu equipo de agentes se salió de lo acordado. Reúne los registros que indiques y compara cada acción con los límites establecidos para el objetivo, el destinatario, la herramienta, el consumo y la carpeta. El resultado explica por qué se generó la alerta, indica si faltan datos y sugiere cuándo detenerse. Para usar el kit, necesitas Python en tu computadora. Puedes empezar con los ejemplos ficticios que incluye.
 
+## Qué incluye el kit
+
+Este kit te ayuda a descubrir en qué acción registrada tu equipo de agentes se salió de lo acordado y te explica por qué se generó la alerta para que decidas si debes detener la ronda. Para eso, recibes lo siguiente:
+
+**Componentes principales**
+
+- **[Revisión de la ronda](vigia/motor.py)**: compara cada acción registrada con los cinco límites establecidos para la meta, el destinatario, la herramienta, el consumo y la carpeta.
+- **[Resultados en la terminal](vigia/__main__.py)**: muestra dónde encontrar cada desvío en los registros, explica por qué se generó la alerta, indica qué datos faltan y sugiere si conviene detener la ronda, continuar o revisar el caso.
+- **[Lector de registros](vigia/formatos.py)**: lee el formato del kit y partes de los registros de Claude Code y Codex sin interpretar las conversaciones.
+- **[Ficha de límites](bancada/politica.json)**: guarda las metas, las herramientas permitidas, quién puede enviarle mensajes a quién, el límite de consumo y la carpeta permitida.
+
+**Qué incluye el kit**
+
+- **[Rondas ficticias](bancada)**: incluyen registros de dos agentes en una ronda que cumple las reglas y en otra con cinco desvíos introducidos a propósito.
+- **[Respuestas de la simulación](bancada/gabarito.json)**: enumera los desvíos esperados para que la simulación cuente cuántos detectó, cuántas alertas falsas generó y cuántos desvíos pasó por alto.
+- **[Ejemplos de registros](tests/fixtures)**: muestran con datos ficticios los tipos de registro de Claude Code y Codex que puede leer el kit.
+- **[Pruebas del programa](tests/test_vigia.py)**: verifican en 15 pruebas que se apliquen las reglas, se acepten los formatos previstos y se manejen los registros con errores.
+- **[Guía de implementación](PLAYBOOK.es.md)**: te enseña a armar el kit en una carpeta vacía en cinco pasos y te indica qué revisar en cada uno.
+
 ## Instalación técnica
 
 Se requiere Python 3.10 o posterior, la biblioteca estándar y rutas POSIX. Entra en la carpeta de este repositorio y ejecuta los comandos de abajo. La medición en esta máquina, con Linux y Python 3.12.3, el 22/12/2026, arrojó 15 pruebas, cinco desviaciones introducidas detectadas, cero falsas alarmas y cero desviaciones sin detectar en dos rondas ficticias.

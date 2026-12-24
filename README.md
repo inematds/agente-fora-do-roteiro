@@ -10,6 +10,25 @@
 
 Agente fora do roteiro é um kit para você descobrir em qual ação sua equipe de agentes saiu do combinado. Ele reúne os registros que você indicar e compara cada ação com os limites de meta, destinatário, ferramenta, consumo e pasta. O resultado explica o motivo do alerta, aponta dados insuficientes e sugere quando parar. Para usar, você precisa de Python no computador e pode começar com os exemplos fictícios do kit.
 
+## O que vem no kit
+
+Este kit serve para você descobrir em qual ação registrada sua equipe de agentes saiu do combinado, com o motivo para decidir se deve pausar a rodada. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Conferência da rodada](vigia/motor.py)**: compara cada ação registrada com cinco limites: meta, destinatário, ferramenta, consumo e pasta.
+- **[Placar no terminal](vigia/__main__.py)**: mostra onde achar cada desvio nos registros, o motivo, os dados que faltam e a sugestão: parar, não parar ou revisar.
+- **[Leitor de registros](vigia/formatos.py)**: lê o formato próprio do kit e partes dos registros do Claude Code e do Codex, sem interpretar conversas.
+- **[Ficha de limites](bancada/politica.json)**: guarda as metas, as ferramentas, quem pode falar com quem, o teto de consumo e a pasta permitida.
+
+**O que vem junto**
+
+- **[Rodadas fictícias](bancada)**: trazem registros de dois agentes: uma rodada dentro do combinado e outra com cinco desvios plantados.
+- **[Gabarito da simulação](bancada/gabarito.json)**: lista os desvios esperados; a simulação conta os acertos, os alarmes falsos e os que escaparam.
+- **[Amostras de registros](tests/fixtures)**: mostram, com dados falsos, os tipos de registro do Claude Code e do Codex que o kit sabe ler.
+- **[Testes do programa](tests/test_vigia.py)**: conferem em 15 testes as regras, os formatos aceitos e a reação a registros com erro.
+- **[Playbook de montagem](PLAYBOOK.md)**: ensina a montar o kit em uma pasta vazia, em cinco etapas, com o que conferir em cada uma.
+
 ## Instalação técnica
 
 Python 3.10 ou superior, biblioteca padrão e caminhos POSIX. Entre na pasta deste repositório e rode os comandos abaixo. Em Linux com Python 3.12.3, medido em 22/12/2026 nesta máquina: 15 testes, cinco desvios plantados encontrados, zero falsos alarmes e zero desvios perdidos em duas rodadas fictícias.

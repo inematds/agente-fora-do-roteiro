@@ -348,7 +348,7 @@
 <main>
 
 <section id="resumo"><div class="wrap"><div class="col">
-<p class="kicker">In one sentence</p>
+<p class="kicker">What this kit is for</p>
 <p class="frase"><strong>Agente fora do roteiro is a kit that helps you find which action your team of agents took outside the agreed rules.</strong> It gathers the logs you select and checks each action against rules for goals, recipients, tools, resource use, and folders. The kit explains why it flags an action, tells you when there’s too little information, and suggests when to stop. You’ll need Python on your computer. You can start with the kit’s fictional examples.</p>
 <h2 style="margin-top:44px">What counts as a log entry?</h2>
 <p class="sub">It’s a note a program makes about an action. Look at what’s different about these three entries from a fictional run.</p>
@@ -514,6 +514,33 @@
 <li><div><strong>Figuring out intent.</strong><span>It compares the recorded data with the rules you provided.</span></div></li>
 <li><div><strong>Reconstructing the entire run.</strong><span>The adapters read only parts of the Claude Code and Codex logs.</span></div></li>
 <li><div><strong>Blocking an action.</strong><span>An alert helps you decide what to do. Whoever controls the run decides whether to pause it.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="kit"><div class="wrap">
+<p class="kicker">What’s in the kit</p>
+<h2>Everything you get, in one list</h2>
+<p class="sub">This kit helps you find which logged action your team of agents took outside the agreed rules and understand why it was flagged, so you can decide whether to pause the run. You get everything in the list below. It’s free and runs on your computer with Python 3.10 or later without calling external services.</p>
+<div class="duas">
+<div class="bloco">
+<h3>The main pieces</h3>
+<ul class="lista sim">
+<li><div><strong>Run check</strong><span>checks each logged action against rules for goals, recipients, tools, resource use, and folders.</span></div></li>
+<li><div><strong>Terminal results</strong><span>shows where to find each flagged action in the logs, why it was flagged, what information is missing, and whether the kit recommends stopping, continuing, or reviewing the action.</span></div></li>
+<li><div><strong>Log reader</strong><span>reads the kit’s own log format and parts of Claude Code and Codex logs without interpreting conversations.</span></div></li>
+<li><div><strong>Rules file</strong><span>stores the allowed goals and tools, who can message whom, the resource limit, and the allowed folder.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>What’s included</h3>
+<ul class="lista sim">
+<li><div><strong>Fictional runs</strong><span>include logs from two agents across two runs, one that follows the agreed rules and one with five deliberate violations.</span></div></li>
+<li><div><strong>Simulation answer key</strong><span>lists the expected violations, and the simulation counts how many it catches, how many false alarms it raises, and how many violations it misses.</span></div></li>
+<li><div><strong>Sample logs</strong><span>use fictional data to show which types of Claude Code and Codex log entries the kit can read.</span></div></li>
+<li><div><strong>Program tests</strong><span>check the rules, supported formats, and handling of invalid log entries across 15 tests.</span></div></li>
+<li><div><strong>Build playbook</strong><span>walks you through building the kit in an empty folder in five steps and tells you what to check at each step.</span></div></li>
 </ul>
 </div>
 </div>

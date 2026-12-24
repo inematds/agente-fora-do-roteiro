@@ -10,6 +10,25 @@
 
 Agente fora do roteiro is a kit that helps you find which action your team of agents took outside the agreed rules. It gathers the logs you select and checks each action against rules for goals, recipients, tools, resource use, and folders. The kit explains why it flags an action, tells you when there’s too little information, and suggests when to stop. You’ll need Python on your computer. You can start with the kit’s fictional examples.
 
+## What’s in the kit
+
+This kit helps you find which logged action your team of agents took outside the agreed rules and understand why it was flagged, so you can decide whether to pause the run. Here’s what you get:
+
+**The main pieces**
+
+- **[Run check](vigia/motor.py)**: checks each logged action against rules for goals, recipients, tools, resource use, and folders.
+- **[Terminal results](vigia/__main__.py)**: shows where to find each flagged action in the logs, why it was flagged, what information is missing, and whether the kit recommends stopping, continuing, or reviewing the action.
+- **[Log reader](vigia/formatos.py)**: reads the kit’s own log format and parts of Claude Code and Codex logs without interpreting conversations.
+- **[Rules file](bancada/politica.json)**: stores the allowed goals and tools, who can message whom, the resource limit, and the allowed folder.
+
+**What’s included**
+
+- **[Fictional runs](bancada)**: include logs from two agents across two runs, one that follows the agreed rules and one with five deliberate violations.
+- **[Simulation answer key](bancada/gabarito.json)**: lists the expected violations, and the simulation counts how many it catches, how many false alarms it raises, and how many violations it misses.
+- **[Sample logs](tests/fixtures)**: use fictional data to show which types of Claude Code and Codex log entries the kit can read.
+- **[Program tests](tests/test_vigia.py)**: check the rules, supported formats, and handling of invalid log entries across 15 tests.
+- **[Build playbook](PLAYBOOK.en.md)**: walks you through building the kit in an empty folder in five steps and tells you what to check at each step.
+
 ## Installation requirements
 
 You need Python 3.10 or later, the standard library and POSIX paths. Open the repository directory and run the commands below. On this machine, running Linux with Python 3.12.3, the check on 22/12/2026 ran 15 tests and found all five deliberately introduced violations, with zero false alarms and zero missed violations across two simulated rounds.
